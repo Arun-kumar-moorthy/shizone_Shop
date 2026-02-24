@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop — ShiZone</title>
+    <meta name="description"
+        content="Browse the full ShiZone collection — Men, Women, Kids and Baby fashion. Filter by category, size, colour and price." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <!-- ── Navbar ────────────────────────────────────────────────── -->
+    <header>
+        <nav class="navbar" aria-label="Main navigation">
+            <div class="container nav-inner">
+                <a href="index.html" class="logo-wrap" aria-label="ShiZone Home">
+                    <div class="logo-text"><span class="logo-s">S</span><span class="logo-rest">hiZone</span></div>
+                    <div class="logo-underline"></div>
+                    <span class="logo-tagline">Style for Every Generation</span>
+                </a>
+                <ul class="nav-menu" role="list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html" class="active">Shop</a></li>
+                    <li><a href="shop.html?cat=men">Men</a></li>
+                    <li><a href="shop.html?cat=women">Women</a></li>
+                    <li><a href="shop.html?cat=kids">Kids</a></li>
+                    <li><a href="shop.html?cat=baby">Baby</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="nav-icon-btn" aria-label="Search">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="7" />
+                            <line x1="16.5" y1="16.5" x2="22" y2="22" />
+                        </svg>
+                    </button>
+                    <a href="cart.html" class="nav-icon-btn" aria-label="Cart">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+                            <line x1="3" y1="6" x2="21" y2="6" />
+                        </svg>
+                        <span class="cart-badge">0</span>
+                    </a>
+                    <button class="hamburger" id="hamburger"
+                        aria-label="Open menu"><span></span><span></span><span></span></button>
+                </div>
+            </div>
+        </nav>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+            <button class="mobile-menu-close" id="mobile-menu-close">×</button>
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="shop.html?cat=men">Men</a>
+            <a href="shop.html?cat=women">Women</a>
+            <a href="shop.html?cat=kids">Kids</a>
+            <a href="shop.html?cat=baby">Baby</a>
+            <a href="cart.html">Cart</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- ── Page Header ────────────────────────────────────────────── -->
+    <section class="page-header">
+        <div class="container">
+            <h1>All Collections</h1>
+            <p>Premium fashion for every generation</p>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="index.html">Home</a>
+                <span class="sep">›</span>
+                <span>Shop</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- ── Shop Layout ──────────────────────────────────────────────── -->
+    <main>
+        <div class="container">
+            <div class="shop-layout">
+
+                <!-- ═══════════════════════════════════════════════
+           FILTER SIDEBAR
+      ════════════════════════════════════════════════ -->
+                <aside class="filter-sidebar" aria-label="Product filters">
+                    <h3>Refine</h3>
+
+                    <!-- Category -->
+                    <div class="filter-group">
+                        <h4>Category</h4>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-cat" id="filter-cat-all" value="all" checked />
+                            All
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-cat" id="filter-cat-men" value="men" />
+                            Men
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-cat" id="filter-cat-women" value="women" />
+                            Women
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-cat" id="filter-cat-kids" value="kids" />
+                            Kids
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-cat" id="filter-cat-baby" value="baby" />
+                            Baby
+                        </label>
+                    </div>
+
+                    <!-- Price Range -->
+                    <div class="filter-group">
+                        <h4>Price Range</h4>
+                        <div class="price-range">
+                            <input type="range" id="price-range" min="200" max="6000" value="6000"
+                                aria-label="Maximum price" />
+                            <div class="price-labels">
+                                <span>₹200</span>
+                                <span id="price-max-lbl">₹6,000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Size -->
+                    <div class="filter-group">
+                        <h4>Size</h4>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-size" value="xs" />
+                            XS
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-size" value="s" />
+                            S
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-size" value="m" />
+                            M
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-size" value="l" />
+                            L
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-size" value="xl" />
+                            XL
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-size" value="xxl" />
+                            XXL
+                        </label>
+                    </div>
+
+                    <!-- Colour Swatches -->
+                    <div class="filter-group">
+                        <h4>Colour</h4>
+                        <div class="color-swatches">
+                            <button class="color-swatch" data-color="black" title="Black" style="background:#1A1A1A;"
+                                aria-label="Filter by Black"></button>
+                            <button class="color-swatch" data-color="white" title="White"
+                                style="background:#FFFFFF;border:1.5px solid #ddd;"
+                                aria-label="Filter by White"></button>
+                            <button class="color-swatch" data-color="purple" title="Purple" style="background:#6A0DAD;"
+                                aria-label="Filter by Purple"></button>
+                            <button class="color-swatch" data-color="gold" title="Gold" style="background:#C6A75E;"
+                                aria-label="Filter by Gold"></button>
+                            <button class="color-swatch" data-color="blue" title="Blue" style="background:#2980B9;"
+                                aria-label="Filter by Blue"></button>
+                            <button class="color-swatch" data-color="beige" title="Beige" style="background:#E8D5C4;"
+                                aria-label="Filter by Beige"></button>
+                            <button class="color-swatch" data-color="green" title="Green" style="background:#27AE60;"
+                                aria-label="Filter by Green"></button>
+                            <button class="color-swatch" data-color="pink" title="Pink" style="background:#F0A0B0;"
+                                aria-label="Filter by Pink"></button>
+                        </div>
+                    </div>
+
+                    <!-- Availability -->
+                    <div class="filter-group">
+                        <h4>Availability</h4>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-avail" id="filter-avail-instock" value="instock"
+                                checked />
+                            In Stock
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" class="filter-avail" id="filter-avail-preorder" value="preorder" />
+                            Pre-Order
+                        </label>
+                    </div>
+
+                    <button id="btn-clear-filters" class="btn-outline" style="width:100%;text-align:center;">
+                        Clear All Filters
+                    </button>
+                </aside>
+
+                <!-- ═══════════════════════════════════════════════
+           PRODUCT AREA
+      ════════════════════════════════════════════════ -->
+                <div class="shop-products-area">
+
+                    <!-- Sort Bar -->
+                    <div class="shop-topbar">
+                        <p class="results-info">
+                            <strong id="results-count">12 Products Found</strong>
+                        </p>
+                        <div class="sort-wrap">
+                            <select id="sort-select" aria-label="Sort products">
+                                <option value="featured">Sort: Featured</option>
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                                <option value="newest">Newest First</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- No Products Message -->
+                    <div id="no-products-msg" class="no-products-msg" style="display:none;" role="status"
+                        aria-live="polite">
+                        <div class="no-products-icon">🔍</div>
+                        <h3>No Products Found</h3>
+                        <p>Try adjusting your filters or <button id="no-products-clear" class="link-btn">clear all
+                                filters</button> to see all items.</p>
+                    </div>
+
+                    <!-- Product Grid
+             DATA ATTRIBUTES:
+             data-category  : men | women | kids | baby
+             data-price      : numeric (INR, no symbols)
+             data-sizes      : comma-separated (xs,s,m,l,xl,xxl)
+             data-color      : one colour slug (black|white|blue|pink|beige|gold|purple|green)
+             data-stock      : true | false  (false = pre-order)
+        -->
+                    <div class="products-grid" id="products-container">
+
+                        <!-- 1 — Men Linen Shirt -->
+                        <article class="product-card" data-id="sz-001" data-name="Classic Linen Shirt" data-price="1299"
+                            data-category="men" data-sizes="s,m,l,xl" data-color="white" data-stock="true">
+                            <div class="product-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=500&q=80"
+                                    alt="Classic linen shirt" loading="lazy" />
+                                <span class="product-badge new">New</span>
+                            </div>
+                            <div class="product-info">
+                                <p class="product-category">Men · Shirts</p>
+                                <h3 class="product-name">Classic Linen Shirt</h3>
+                                <div class="product-price"><span class="price-current">₹1,299</span><span
+                                        class="price-old">₹1,799</span></div>
+                                <button class="btn-cart"><svg viewBox="0 0 24 24">
+                                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+                                        <line x1="3" y1="6" x2="21" y2="6" />
+                                    </svg>Add to Cart</button>
+                            </div>
+                        </article>
+
+                        <!-- 2 — Women Wrap Dress -->
+                        <article class="product-card" data-id="sz-002" data-name="Floral Wrap Dress" data-price="2199"
+                            data-category="women" data-sizes="xs,s,m,l" data-color="pink" data-stock="true">
+                            <div class="product-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=500&q=80"
+                                    alt="Floral wrap dress" loading="lazy" />
+                                <span class="product-badge">Bestseller</span>
+                            </div>
+                            <div class="product-info">
+                                <p class="product-category">Women · Dresses</p>
+                                <h3 class="product-name">Floral Wrap Dress</h3>
+                                <div class="product-price"><span class="price-current">₹2,199</span></div>
+                                <button class="btn-cart"><svg viewBox="0 0 24 24">
+                                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+                                        <line x1="3" y1="6" x2="21" y2="6" />
+                                    </svg>Add to Cart</button>
+                            </div>
+                        </article>
+
+                        <!-- 3 — Kids Denim Joggers -->
+                        <article class="product-card" data-id="sz-003" data-name="Denim Joggers" data-price="899"
+                            data-category="kids" data-sizes="s,m,l" data-color="blue" data-stock="true">
+                            <div class="product-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=500&q=80"
+                                    alt="Kids denim joggers" loading="lazy" />
+                                <span class="product-badge sale">Sale</span>
+                            </div>
+                            <div class="product-info">
+                                <p class="product-category">Kids · Bottoms</p>
+                                <h3 class="product-name">Denim Joggers</h3>
+                                <div class="product-price"><span class="price-current">₹899</span><span
+                                        class="price-old">₹1,199</span></div>
+                                <button class="btn-cart"><svg viewBox="0 0 24 24">
+                                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+                                        <line x1="3" y1="6" x2="21" y2="6" />
+                                    </svg>Add to Cart</button>
+                            </div>
+                        </article>
+
+                        <!-- 4 — Baby Onesie -->
+                        <article class="product-card" data-id="sz-004" data-name="Soft Cotton Onesie" data-price="599"
+                            data-category="baby" data-sizes="xs,s" data-color="white" data-stock="true">
+                            <div class="product-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1519689373023-dd07c7988603?auto=format&fit=crop&w=500&q=80"
+                                    alt="Soft cotton baby onesie" loading="lazy" />
+                                <span class="product-badge new">New</span>
+                            </div>
+                            <div class="product-info">
+                                <p class="product-category">Baby · Bodysuits</p>
+                                <h3 class="product-name">Soft Cotton Onesie</h3>
+                                <div class="product-price"><span class="price-current">₹599</span></div>
+                                <button class="btn-cart"><svg viewBox="0 0 24 24">
+                                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+                                        <line x1="3" y1="6" x2="21" y2="6" />
+                                    </svg>Add to Cart</button>
+                            </div>
+                        </article>
+
+                        <!-- 5 — Men Blazer -->
+                        <article class="product-card" data-id="sz-005" data-name="Merino Wool Blazer" data-price="4499"
+                            data-category="men" data-sizes="m,l,xl,xxl" data-color="black" data-stock="true">
+                            <div class="product-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=500&q=80"
+                                    alt="Merino wool men's blazer" loading="lazy" />
+                            </div>
+                            <div class="product-info">
+                                <p class="product-category">Men · Blazers</p>
+                                <h3 class="product-name">Merino Wool Blazer</h3>
+                                <div class="product-price"><span class="price-current">₹4,499</span><span
+                                        class="price-old">₹5,999</span></div>
+                                <button class="btn-cart"><svg viewBox="0 0 24 24">
+                                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+                                        <line x1="3" y1="6" x2="21" y2="6" />
+                                    </svg>Add to Cart</button>
+                            </div>
+                        </article>
+
+                        <!-- 6 — Women Silk Blouse -->
+                        <article class="product-card" data-id="sz-006" data-name="Silk Evening Blouse" data-price="1899"
+                            data-category="women" data-sizes="xs,s,m" data-color="white" data-stock="true">
+                            <div class="product-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=500&q=80"
+                                    alt="Silk women's blouse" loading="lazy" />
+                                <span class="product-badge">Bestseller</span>
+                            </div>
+                            <div class="product-info">
+                                <p class="product-category">Women · Tops</p>
+                                <h3 class="product-name">Silk Evening Blouse</h3>
+                                <div class="product-price"><span class="price-current">₹1,899</span></div>
+                                <button class="btn-cart"><svg viewBox="0 0 24 24">
+                                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+                                        <line x1="3" y1="6" x2="21" y2="6" />
+                                    </svg>Add to Cart</button>
+                            </div>
+                        </article>
+
+                        <!-- 7 — Kids Puff Dress -->
+                        <article class="product-card" data-id="sz-007" data-name="Puff Sleeve Mini Dress"
+                            data-price="1499" data-category="kids" data-sizes="xs,s,m" data-color="pink"
+                            data-stock="true">
+                            <div class="product-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=500&q=80"
+                                    alt="Kids puff sleeve dress" loading="lazy" />
+                                <span class="product-badge new">New</span>
+                            </div>
+                            <div class="product-info">
+                                <p class="product-category">Kids · Dresses</p>
+                                <h3 class="product-name">Puff Sleeve Mini Dress</h3>
+                                <div class="product-price"><span class="price-current">₹1,499</span><span
+                                        class="price-old">₹1,899</span></div>
+                                <button class="btn-cart"><svg viewBox="0 0 24 24">
+                                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+                                        <line x1="3" y1="6" x2="21" y2="6" />
+                                    </svg>Add to Cart</button>
+                            </div>
+                        </article>
+
+                        <!-- 8 — Baby Romper -->
+                        <article class="product-card" data-id="sz-008" data-name="Organic Romper Set" data-price="799"
+                            data-category="baby" data-sizes="xs,s" data-color="beige" data-stock="true">
+                            <div class="product-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1542393545-10f5b85e14fc?auto=format&fit=crop&w=500&q=80"
+                                    alt="Organic baby romper" loading="lazy" />
+                                <span class="product-badge sale">Sale</span>
+                            </div>
+                            <div class="product-info">
+                                <p class="product-category">Baby · Rompers</p>
+                                <h3 class="product-name">Organic Romper Set</h3>
+                                <div class="product-price"><span class="price-current">₹799</span><span
+                                        class="price-old">₹999</span></div>
+                                <button class="btn-cart"><svg viewBox="0 0 24 24">
+                                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+                                        <line x1="3" y1="6" x2="21" y2="6" />
+                                    </svg>Add to Cart</button>
+                            </div>
+                        </article>
+
+                        <!-- 9 — Men Slim Chinos -->
+                        <article class="product-card" data-id="sz-009" data-name="Slim Fit Chinos" data-price="1099"
+                            data-category="men" data-sizes="s,m,l,xl" data-color="beige" data-stock="true">
+                            <div class="product-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=500&q=80"
+                                    alt="Slim fit men's chinos" loading="lazy" />
+                            </div>
+                            <div class="product-info">
+                                <p class="product-category">Men · Bottoms</p>
+                                <h3 class="product-name">Slim Fit Chinos</h3>
+                                <div class="product-price"><span class="price-current">₹1,099</span></div>
+                                <button class="btn-cart"><svg viewBox="0 0 24 24">
+                                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+                                        <line x1="3" y1="6" x2="21" y2="6" />
+                                    </svg>Add to Cart</button>
+                            </div>
+                        </article>
+
+                        <!-- 10 — Women Embroidered Kurta -->
+                        <article class="product-card" data-id="sz-010" data-name="Embroidered Kurta Set"
+                            data-price="2799" data-category="women" data-sizes="xs,s,m,l" data-color="gold"
+                            data-stock="false">
+                            <div class="product-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=500&q=80"
+                                    alt="Embroidered women's kurta set" loading="lazy" />
+                                <span class="product-badge new">Pre-Order</span>
+                            </div>
+                            <div class="product-info">
+                                <p class="product-category">Women · Ethnic</p>
+                                <h3 class="product-name">Embroidered Kurta Set</h3>
+                                <div class="product-price"><span class="price-current">₹2,799</span><span
+                                        class="price-old">₹3,499</span></div>
+                                <button class="btn-cart"><svg viewBox="0 0 24 24">
+                                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+                                        <line x1="3" y1="6" x2="21" y2="6" />
+                                    </svg>Pre-Order</button>
+                            </div>
+                        </article>
+
+                        <!-- 11 — Kids Graphic Tee Set -->
+                        <article class="product-card" data-id="sz-011" data-name="Graphic Tee + Shorts" data-price="749"
+                            data-category="kids" data-sizes="s,m,l" data-color="white" data-stock="true">
+                            <div class="product-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1472162072942-cd5147eb3902?auto=format&fit=crop&w=500&q=80"
+                                    alt="Kids graphic tee set" loading="lazy" />
+                                <span class="product-badge sale">Sale</span>
+                            </div>
+                            <div class="product-info">
+                                <p class="product-category">Kids · Sets</p>
+                                <h3 class="product-name">Graphic Tee + Shorts</h3>
+                                <div class="product-price"><span class="price-current">₹749</span><span
+                                        class="price-old">₹999</span></div>
+                                <button class="btn-cart"><svg viewBox="0 0 24 24">
+                                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+                                        <line x1="3" y1="6" x2="21" y2="6" />
+                                    </svg>Add to Cart</button>
+                            </div>
+                        </article>
+
+                        <!-- 12 — Baby Knit Blanket -->
+                        <article class="product-card" data-id="sz-012" data-name="Cloud Knit Blanket" data-price="699"
+                            data-category="baby" data-sizes="xs,s" data-color="beige" data-stock="true">
+                            <div class="product-img-wrap">
+                                <img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&w=500&q=80"
+                                    alt="Soft cloud knit baby blanket" loading="lazy" />
+                            </div>
+                            <div class="product-info">
+                                <p class="product-category">Baby · Accessories</p>
+                                <h3 class="product-name">Cloud Knit Blanket</h3>
+                                <div class="product-price"><span class="price-current">₹699</span></div>
+                                <button class="btn-cart"><svg viewBox="0 0 24 24">
+                                        <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+                                        <line x1="3" y1="6" x2="21" y2="6" />
+                                    </svg>Add to Cart</button>
+                            </div>
+                        </article>
+
+                    </div><!-- /products-grid -->
+
+                    <!-- Pagination -->
+                    <nav class="pagination" id="pagination-bar" aria-label="Product pagination">
+                        <button class="page-btn" aria-label="Previous page">‹</button>
+                        <button class="page-btn active" aria-current="page">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn">3</button>
+                        <span style="padding:0 .3rem;color:#aaa;">…</span>
+                        <button class="page-btn">18</button>
+                        <button class="page-btn" aria-label="Next page">›</button>
+                    </nav>
+
+                </div><!-- /shop-products-area -->
+            </div><!-- /shop-layout -->
+        </div><!-- /container -->
+    </main>
+
+    <!-- ── Footer ─────────────────────────────────────────────────── -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="logo-wrap">
+                        <div class="logo-text"><span class="logo-s">S</span><span class="logo-rest">hiZone</span></div>
+                        <div class="logo-underline"></div>
+                        <span class="logo-tagline">Style for Every Generation</span>
+                    </a>
+                    <p class="footer-about">Premium boutique fashion for men, women, kids and babies.</p>
+                </div>
+                <div>
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop All</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Help</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Newsletter</h5>
+                    <p style="font-size:.82rem;color:#aaa;margin-bottom:.4rem;">Get new arrivals and exclusive offers.
+                    </p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email" aria-label="Email address" required />
+                        <button type="submit">Join</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container"
+                style="display:flex;align-items:center;justify-content:space-between;width:100%;flex-wrap:wrap;gap:.5rem;">
+                <p>© 2025 ShiZone. All rights reserved.</p>
+                <p>Crafted with 💜 for fashion lovers everywhere</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>

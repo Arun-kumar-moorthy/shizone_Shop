@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart — ShiZone</title>
+    <meta name="description" content="Review your ShiZone shopping cart, update quantities and proceed to checkout." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <!-- ── Navbar ────────────────────────────────────────────────── -->
+    <header>
+        <nav class="navbar" aria-label="Main navigation">
+            <div class="container nav-inner">
+                <a href="index.html" class="logo-wrap" aria-label="ShiZone Home">
+                    <div class="logo-text"><span class="logo-s">S</span><span class="logo-rest">hiZone</span></div>
+                    <div class="logo-underline"></div>
+                    <span class="logo-tagline">Style for Every Generation</span>
+                </a>
+                <ul class="nav-menu" role="list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="shop.html?cat=men">Men</a></li>
+                    <li><a href="shop.html?cat=women">Women</a></li>
+                    <li><a href="shop.html?cat=kids">Kids</a></li>
+                    <li><a href="shop.html?cat=baby">Baby</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="nav-icon-btn" aria-label="Search">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="11" cy="11" r="7" />
+                            <line x1="16.5" y1="16.5" x2="22" y2="22" />
+                        </svg>
+                    </button>
+                    <a href="cart.html" class="nav-icon-btn" aria-label="Cart">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+                            <line x1="3" y1="6" x2="21" y2="6" />
+                        </svg>
+                        <span class="cart-badge">0</span>
+                    </a>
+                    <button class="hamburger" id="hamburger"
+                        aria-label="Open menu"><span></span><span></span><span></span></button>
+                </div>
+            </div>
+        </nav>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+            <button class="mobile-menu-close" id="mobile-menu-close">×</button>
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="cart.html">Cart</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <!-- ── Page Header ────────────────────────────────────────────── -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Your Cart <span id="cart-item-count"
+                    style="font-family:var(--font-body);font-size:1rem;opacity:.7;"></span></h1>
+            <p>Review your selections before checkout</p>
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="index.html">Home</a>
+                <span class="sep">›</span>
+                <span>Cart</span>
+            </nav>
+        </div>
+    </section>
+
+    <main>
+        <div class="container">
+            <div class="cart-layout">
+
+                <!-- Cart Items -->
+                <div>
+                    <h2 class="cart-heading">Cart Items</h2>
+
+                    <!-- Empty State -->
+                    <div class="cart-empty" id="cart-empty" style="display:none;">
+                        <div class="empty-icon">🛍️</div>
+                        <p>Your cart is empty.<br>Discover something beautiful.</p>
+                        <a href="shop.html" class="btn-primary">Browse Collections</a>
+                    </div>
+
+                    <!-- Cart Table -->
+                    <div id="cart-table-wrap">
+                        <table class="cart-table" aria-label="Cart items">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                    <th>Total</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="cart-tbody">
+                                <!-- Rows injected by script.js -->
+                            </tbody>
+                        </table>
+
+                        <!-- Continue shopping link -->
+                        <div style="margin-top:1.5rem;">
+                            <a href="shop.html"
+                                style="font-size:.82rem;color:var(--royal-purple);display:inline-flex;align-items:center;gap:.4rem;">
+                                ← Continue Shopping
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Order Summary -->
+                <aside class="order-summary" aria-label="Order summary">
+                    <h3>Order Summary</h3>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal">₹0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span id="cart-shipping">—</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="saving">Savings</span>
+                        <span class="saving" id="cart-savings">—</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="cart-total">₹0.00</span>
+                    </div>
+
+                    <!-- Coupon -->
+                    <div class="coupon-row">
+                        <input type="text" id="coupon-input" placeholder="Coupon code" aria-label="Coupon code" />
+                        <button onclick="applyCoupon()">Apply</button>
+                    </div>
+
+                    <button class="checkout-btn" onclick="handleCheckout()">
+                        Proceed to Checkout →
+                    </button>
+
+                    <p class="secure-note">🔒 Secure 128-bit SSL encrypted checkout</p>
+
+                    <div style="margin-top:1.4rem;text-align:center;">
+                        <p style="font-size:.7rem;color:var(--mid-grey);margin-bottom:.5rem;">We accept</p>
+                        <div class="payment-icons" style="justify-content:center;">
+                            <span class="pay-badge" style="background:#1a1a3e;color:#fff;border:none;">Visa</span>
+                            <span class="pay-badge" style="background:#EB001B;color:#fff;border:none;">MC</span>
+                            <span class="pay-badge" style="background:#5e35b1;color:#fff;border:none;">UPI</span>
+                            <span class="pay-badge" style="background:#00BAF2;color:#fff;border:none;">PayTM</span>
+                        </div>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ── Footer ─────────────────────────────────────────────────── -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="logo-wrap">
+                        <div class="logo-text"><span class="logo-s">S</span><span class="logo-rest">hiZone</span></div>
+                        <div class="logo-underline"></div>
+                        <span class="logo-tagline">Style for Every Generation</span>
+                    </a>
+                    <p class="footer-about">Premium boutique fashion for men, women, kids and babies.</p>
+                </div>
+                <div>
+                    <h5>Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="shop.html">Shop All</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Help</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Size Guide</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Returns</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Newsletter</h5>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your email" aria-label="Email" required />
+                        <button type="submit">Join</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container"
+                style="display:flex;align-items:center;justify-content:space-between;width:100%;flex-wrap:wrap;gap:.5rem;">
+                <p>© 2025 ShiZone. All rights reserved.</p>
+                <p>Crafted with 💜 for fashion lovers everywhere</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+        // Inline helpers exposed to onclick attributes
+        function handleCheckout() {
+            const cart = getCart();
+            if (cart.length === 0) {
+                showToast('Your cart is empty. Add some products first!');
+            } else {
+                showToast('Redirecting to checkout… (demo mode)');
+            }
+        }
+    </script>
+</body>
+
+</html>
